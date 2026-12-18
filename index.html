@@ -963,9 +963,10 @@
           <tr><td class="td-name">length_min / length_max</td><td>number</td></tr>
           <tr><td class="td-name">breadth_min / breadth_max</td><td>number</td></tr>
           <tr><td class="td-name">year_built_min / year_built_max</td><td>integer</td></tr>
-          <tr><td class="td-name">next</td><td>string</td></tr>
+          <tr><td class="td-name">page</td><td>integer</td></tr>
+          <tr><td class="td-name">limit</td><td>integer</td></tr>
         </tbody></table></div>
-        <p>Results are paged. The response includes <code>meta.next</code>; pass it as <code>next</code> to fetch the following page. It is <code>null</code> on the last page.</p>
+        <p>Results are paged. Use <code>page</code> (starting at 1) to move through the results and <code>limit</code> to set the page size (default 25). The <code>pagination</code> object in the response gives the current <code>page</code>, the <code>limit</code>, the <code>total</code> number of matches and <code>total_pages</code>. When <code>page</code> equals <code>total_pages</code>, you have every result.</p>
         <h3>Responses</h3>
         <div class="responses">
           <div class="response-item"><div class="response-trigger response-400" onclick="toggleResponse(this)"><span>400 Invalid request</span><span class="response-icon">+</span></div><div class="response-content"><pre>{
@@ -1020,8 +1021,11 @@
       <span class="hl-key">"home_port"</span>: <span class="hl-null">null</span>
     }
   ],
-  <span class="hl-key">"meta"</span>: {
-    <span class="hl-key">"next"</span>: <span class="hl-null">null</span>
+  <span class="hl-key">"pagination"</span>: {
+    <span class="hl-key">"page"</span>: <span class="hl-num">1</span>,
+    <span class="hl-key">"limit"</span>: <span class="hl-num">25</span>,
+    <span class="hl-key">"total"</span>: <span class="hl-num">1</span>,
+    <span class="hl-key">"total_pages"</span>: <span class="hl-num">1</span>
   }
 }</pre>
         </div>
